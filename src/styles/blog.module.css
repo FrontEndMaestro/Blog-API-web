@@ -1,0 +1,57 @@
+hr {
+  border-color: rgb(255 255 255 / 20%);
+  margin: 10px auto !important;
+}
+
+.main-content,
+.comment-section {
+  width: 70%;
+  display: flex;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.main-content {
+  margin-bottom: 20px;
+  flex-direction: column;
+  align-items: center;
+}
+
+header > h1 {
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.header-wrapper {
+  display: flex;
+  gap: 25px;
+}
+
+.header-wrapper > h2 {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.header-wrapper > span {
+  font-size: 12px;
+  color: rgb(82, 82, 82);
+  line-height: 21px;
+}
+
+.header-wrapper {
+  margin-top: 20px;
+}
+
+.main-content > hr {
+  width: 100%;
+}
+
+hr:has(+ .comment-section) {
+  width: 70%;
+}
+
+.text {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
