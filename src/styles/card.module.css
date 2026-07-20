@@ -1,0 +1,45 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 2px;
+  width: 280px;
+  justify-self: center;
+  text-align: left;
+  justify-content: left;
+}
+
+.wrapper h2 {
+  margin-top: 5px;
+  font-size: 15px;
+  margin-bottom: 0;
+}
+
+.wrapper p {
+  margin: 0;
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 10px;
+  text-align: left;
+}
+
+.time {
+  text-align: left;
+  width: 100%;
+  font-size: 12px;
+}
+
+.blog-image {
+  border-radius: 5px;
+}
+
+.link {
+  text-decoration: none;
+  text-decoration-line: none;
+  color: inherit;
+  transition: all 0.2s ease-out;
+}
+
+.link:hover {
+  transform: scale(1.02);
+}
