@@ -1,0 +1,19 @@
+const endPoints = {
+  signUp: "users/",
+  login: "auth/tokens",
+  getUser: (userId) => `users/${userId}`,
+  createPost: "posts/",
+  getPost: (postId) => `posts/${postId}`,
+  getAllPosts: "posts/",
+  likePost: (postId) => `posts/${postId}/like`,
+  publishPost: (postId) => `posts/${postId}/publish`,
+  updatePost: (postId) => `post/${postId}`,
+  getUserPost: (userId) => `users/${userId}/posts`,
+  updateUser: (userId) => `users/${userId}`,
+  createComment: (postId) => `posts/${postId}/comments/`,
+  getPostComments: (postId) => `posts/${postId}/comments`,
+  updateComment: (commentId) => `comments/ ${commentId}`,
+  likeComment: (commentId) => `comments/${commentId}/like`,
+};
+
+export default endPoints;
