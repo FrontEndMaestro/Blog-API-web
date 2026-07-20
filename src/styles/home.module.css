@@ -1,0 +1,6 @@
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  padding: 50px;
+  padding-top: 20px;
+}
