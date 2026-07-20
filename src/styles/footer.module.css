@@ -1,0 +1,18 @@
+.footer {
+  margin-top: auto;
+  background-color: rgb(34, 62, 62);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+.footer > div > h4 {
+  font-family: "Sofia", cursive;
+  line-height: 28px;
+}
+
+.footer > div {
+  display: flex;
+  gap: 10px;
+}
