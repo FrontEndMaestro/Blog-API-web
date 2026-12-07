@@ -4,16 +4,19 @@ import { useLoaderData } from "react-router";
 import { useNavigation } from "react-router";
 import Navbar from "./components/NavBar";
 import Footer from "./components/Footer";
+import { useState } from "react";
+import { getJwt } from "./api/localStorage";
 
 function App() {
   const navigation = useNavigation();
+  const [loggedIn, setLoggedIn] = useState(() => getJwt() != null);
   //console.log(navigation);
   const posts = useLoaderData();
   //console.log(navigation);
   return (
     <>
-      <Navbar />
-      <Outlet context={posts} />
+      <Navbar loggedIn={loggedIn} setLoggedIn={setLoggedIn} />
+      <Outlet context={{ posts, loggedIn }} />
       <Footer />
     </>
   );

@@ -1,13 +1,37 @@
+import { clearJwt, getJwt } from "../api/localStorage";
 import styles from "../styles/nav.module.css";
+import { Link } from "react-router";
 
-function Navbar() {
+function Navbar({ loggedIn, setLoggedIn }) {
+
+  function logout() {
+    console.log(getJwt());
+
+    clearJwt();
+    alert("You have been logged out");
+    setLoggedIn(false);
+  }
   return (
     <nav className={styles["nav-bar"]}>
-      <h1>Yomu</h1>
+      <h1>
+        <Link to="/" className={styles["link-style"]}>
+          Yomu
+        </Link>
+      </h1>
 
       <div className={styles["button-wrapper"]}>
-        <button>Login</button>
-        <button>Get Started</button>
+        {!loggedIn ? (
+          <>
+            <button>
+              <Link to="/login" className={styles["link-style"]}>
+                Login
+              </Link>
+            </button>
+            <button>Get Started</button>
+          </>
+        ) : (
+          <button onClick={logout}>Logout</button>
+        )}
       </div>
     </nav>
   );

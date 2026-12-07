@@ -3,9 +3,11 @@ import App from "./App";
 import { Home } from "./components/Home";
 import { getPostsLoader } from "./api/getPostsLoader";
 import { Blog } from "./components/Blog";
+import { Login } from "./components/Login";
 
 const router = createBrowserRouter([
   {
+    path: "/",
     element: <App />,
     children: [
       {
@@ -21,6 +23,10 @@ const router = createBrowserRouter([
       const data = await getPostsLoader();
       return data;
     },
+  },
+  {
+    path: "/login",
+    Component: Login,
   },
 ]);
 
