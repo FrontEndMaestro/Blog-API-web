@@ -14,6 +14,7 @@ const endPoints = {
   getPostComments: (postId) => `posts/${postId}/comments`,
   updateComment: (commentId) => `comments/ ${commentId}`,
   likeComment: (commentId) => `comments/${commentId}/like`,
+  unLikeComment: (commentId) => `comments/${commentId}/unLike`,
 };
 
 export default endPoints;
