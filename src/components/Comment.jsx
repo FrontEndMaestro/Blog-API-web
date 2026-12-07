@@ -10,6 +10,7 @@ function Comment({ comment }) {
   let date = new Date(comment.createdAt).toLocaleDateString();
 
   console.log(date);
+  console.log("liked", liked);
   return (
     <article className={styles["container"]}>
       <header>
@@ -22,10 +23,16 @@ function Comment({ comment }) {
 
         <div className={styles["like-container"]}>
           <button
-            onClick={() => likeComment(comment.id, setCommentData, setLiked)}
+            onClick={() =>
+              likeComment(comment.id, setCommentData, setLiked, liked)
+            }
             className={styles["like-btn"]}
           >
-            {liked ? <FavoriteIcon className={styles['svg-filled']}/> : <FavoriteBorderIcon />}
+            {liked ? (
+              <FavoriteIcon className={styles["svg-filled"]} />
+            ) : (
+              <FavoriteBorderIcon />
+            )}
           </button>
           <span>{commentData.likes}</span>
         </div>
@@ -34,16 +41,26 @@ function Comment({ comment }) {
   );
 }
 
-async function likeComment(commentId, setCommentData, setLiked) {
-  const response = await fetch(
-    import.meta.env.VITE_BASE_URL + endPoints.likeComment(commentId),
-    { method: "POST" },
-  );
-  const json = await response.json();
-  let newObj = { ...json };
-  setCommentData(newObj);
-  setLiked(true);
-  console.log("coments are", newObj);
+async function likeComment(commentId, setCommentData, setLiked, liked) {
+  if (liked == false) {
+    const response = await fetch(
+      import.meta.env.VITE_BASE_URL + endPoints.likeComment(commentId),
+      { method: "POST" },
+    );
+    const json = await response.json();
+    let newObj = { ...json };
+    setCommentData(newObj);
+    setLiked(true);
+  } else {
+    const response = await fetch(
+      import.meta.env.VITE_BASE_URL + endPoints.unLikeComment(commentId),
+      { method: "POST" },
+    );
+    const json = await response.json();
+    let newObj = { ...json };
+    setCommentData(newObj);
+    setLiked(false);
+  }
 }
 
 export { Comment };
