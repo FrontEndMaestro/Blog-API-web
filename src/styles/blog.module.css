@@ -5,11 +5,19 @@ hr {
 
 .main-content,
 .comment-section {
-  width: 70%;
+  width: 50%;
   display: flex;
   justify-content: center;
   margin-left: auto;
   margin-right: auto;
+}
+
+.comment-section {
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .main-content {
@@ -54,4 +62,34 @@ hr:has(+ .comment-section) {
 .text {
   margin-top: 40px;
   margin-bottom: 40px;
+}
+
+hr {
+  background-color: rgb(224, 223, 223);
+}
+
+.add-comment {
+  display: inline-flex;
+  flex-direction: row;
+  transition: all 0.2s ease-in-out;
+}
+
+.add-comment > * {
+  margin: 0;
+  border-radius: 0;
+  transition: all 0.2s ease-out;
+  border: none;
+}
+
+.add-comment:hover {
+  scale: 1.1;
+}
+
+.add-comment > input {
+  margin: 0;
+}
+
+.main-pic {
+  height: auto;
+  max-width: 100%;
 }
