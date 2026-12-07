@@ -39,8 +39,36 @@ function Blog() {
     };
   }, [postId]);
 
-  console.log("loading", loading);
-  console.log("setComments", comments.length);
+  console.log("comments in state are", comments);
+
+  async function addComment(e) {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    console.log(Object.fromEntries(formData.entries()));
+    let response = await fetch(
+      import.meta.env.VITE_BASE_URL + endPoints.createComment(postId),
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${getJwt()}`,
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify(Object.fromEntries(formData.entries())),
+      },
+    );
+    let jsonResponse = await response.json();
+    console.log("Response is ", jsonResponse);
+    //navigate(0);
+    console.log("state is", comments);
+    let comment = {
+      ...jsonResponse.comment,
+      author: { name: jsonResponse.userName },
+    };
+    console.log("final comment is", comment);
+    setComments((prev) => [...prev, comment]);
+    e.target.reset();
+  }
 
   return (
     <>
@@ -58,16 +86,36 @@ function Blog() {
 
         <hr className={styles.line} />
         <section className={styles["comment-section"]}>
+          <h1>Comments</h1>
           {loading == true ? (
             <h1>Loading...</h1>
           ) : comments.length === 0 ? (
             <h1>No Comments</h1>
           ) : (
             comments.map((comment) => {
-              return <Comment key={comment.id} comment={comment} />;
+              return (
+                <Fragment key={comment.id}>
+                  <Comment comment={comment} />
+                  <hr />
+                </Fragment>
+              );
             })
           )}
         </section>
+
+        {loggedIn == true ? (
+          <form onSubmit={addComment} className={styles["add-comment"]}>
+            <input
+              type="text"
+              placeholder="Add comment"
+              name="text"
+              id="text"
+            />
+            <button type="submit">+</button>
+          </form>
+        ) : (
+          <p>Login to comment on a post.</p>
+        )}
       </article>
     </>
   );
