@@ -14,6 +14,11 @@
   margin-bottom: 20px;
 }
 
+.link-style {
+  color: inherit;
+  text-decoration: none;
+}
+
 p {
   text-align: center;
   line-height: 30px;
