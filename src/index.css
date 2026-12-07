@@ -108,4 +108,5 @@ body {
   box-sizing: border-box;
   background-color: #f7f7f5;
   font-family: "inter";
+  overflow-y: scroll;
 }
