@@ -2,7 +2,8 @@ import { Card } from "./Card";
 import styles from "../styles/home.module.css";
 import { useOutletContext } from "react-router";
 function Home() {
-  const posts = useOutletContext();
+  const { posts } = useOutletContext();
+  console.log(posts)
   return (
     <>
       <main>
