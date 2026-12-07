@@ -1,16 +1,20 @@
-import { useOutletContext, useParams } from "react-router";
+import { useNavigate, useOutletContext, useParams } from "react-router";
 import { Comment } from "./Comment";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import endPoints from "../api/config";
 import styles from "../styles/blog.module.css";
+import { getJwt } from "../api/localStorage";
+
 function Blog() {
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
-  const posts = useOutletContext();
+  const { posts, loggedIn } = useOutletContext();
   const { postId } = useParams();
   const post = posts.find((obj) => {
     return obj.id == postId;
   });
+
+  const navigate = useNavigate();
 
   // let date = new Date(post.createdAt).toLocaleDateString();
   const date = new Intl.DateTimeFormat("en-US", {
@@ -81,8 +85,10 @@ function Blog() {
           </div>
         </header>
         <hr />
-        <img src={post.pictureUrl} alt="" />
-        <section className={styles["text"]}>{post.text}</section>
+        <img src={post.pictureUrl} alt="" className={styles['main-pic']} />
+        <section className={styles["text"]}>
+          <div dangerouslySetInnerHTML={{ __html: post.text }}></div>
+        </section>
 
         <hr className={styles.line} />
         <section className={styles["comment-section"]}>
